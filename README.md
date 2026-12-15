@@ -28,6 +28,7 @@ Public collection of defensive secure source-code reviews, including independent
 | [GMTrade / gmx-solana (bounded review)](./gmtrade/) | https://github.com/gmsol-labs/gmx-solana | `d81a3e69` → `3e0a4115` | 2026-11-22 |
 | [Sei Chain (bounded review)](./sei/) | https://github.com/sei-protocol/sei-chain | `f70ab582` → `1d3b8021` | 2026-11-22 |
 | [Hermetica hBTC trading v2 (bounded review)](./hermetica/) | https://github.com/hermetica-fi/hermetica-contracts | `5e13e43` → `4e473be` | 2026-11-22 |
+| [c-ares PR #1408 (merged hardening fix)](./c-ares-pr-1408/) | https://github.com/c-ares/c-ares | merge `3a87f9aa` (PR #1408) | 2026-11-09 → merged 2026-11-29 |
 
 ## Notes
 
@@ -41,6 +42,7 @@ Public collection of defensive secure source-code reviews, including independent
 - November 20 and 22, 2026 rows are bounded reviews. Each states: "No validated reportable finding in this bounded review; source-only, or source-only plus local tests as recorded; nothing submitted." Lista DAO recorded 152 local Foundry tests passing. Sei recorded 2,014 local Go tests passing (7 skipped). DeFi Saver (Nov 20) and Hermetica tests were not run because they need a live-network fork. GMTrade program tests were not run because they need a live test-network connection.
 - DeFi Saver (2026-11-14) is a bounded diff review: "No validated reportable finding in this bounded review; source-only plus offline unit tests (4 passing); nothing submitted." FluidView changes are in the program-excluded `views` folder.
 - The DeFi Saver November 20 write-up is a later range (`cae44d54` → `c14d8e35`) than the November 14 CurveUsd/LlamaLend swapper review (`26146bf1` → `cae44d54`), and does not duplicate it.
+- c-ares PR #1408 is an upstream hardening contribution merged on November 29, 2026. The PR describes it as defensive arithmetic hardening, "not a vulnerability report," and no severity or CVE is recorded. It may be eligible for Google Patch Rewards; nothing has been claimed yet.
 
 ## Services
 
