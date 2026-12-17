@@ -29,6 +29,8 @@ Public collection of defensive secure source-code reviews, including independent
 | [Sei Chain (bounded review)](./sei/) | https://github.com/sei-protocol/sei-chain | `f70ab582` → `1d3b8021` | 2026-11-22 |
 | [Hermetica hBTC trading v2 (bounded review)](./hermetica/) | https://github.com/hermetica-fi/hermetica-contracts | `5e13e43` → `4e473be` | 2026-11-22 |
 | [c-ares PR #1408 (merged hardening fix)](./c-ares-pr-1408/) | https://github.com/c-ares/c-ares | merge `3a87f9aa` (PR #1408) | 2026-11-09 → merged 2026-11-29 |
+| [Lista DAO Moolah V3 fixed-term markets (deep review)](./lista-dao-dec17/) | https://github.com/lista-dao/moolah | `a43f8e62` (PR #268 merge) | 2026-12-17 |
+| [DeFi Saver v3 restored legacy contracts (deep review)](./defisaver-dec17/) | https://github.com/defisaver/defisaver-v3-contracts | `25b93726` | 2026-12-17 |
 
 ## Notes
 
@@ -43,6 +45,7 @@ Public collection of defensive secure source-code reviews, including independent
 - DeFi Saver (2026-11-14) is a bounded diff review: "No validated reportable finding in this bounded review; source-only plus offline unit tests (4 passing); nothing submitted." FluidView changes are in the program-excluded `views` folder.
 - The DeFi Saver November 20 write-up is a later range (`cae44d54` → `c14d8e35`) than the November 14 CurveUsd/LlamaLend swapper review (`26146bf1` → `cae44d54`), and does not duplicate it.
 - c-ares PR #1408 is an upstream hardening contribution merged on November 29, 2026. The PR describes it as defensive arithmetic hardening, "not a vulnerability report," and no severity or CVE is recorded. It may be eligible for Google Patch Rewards; nothing has been claimed yet.
+- December 17, 2026 rows are deep reviews. Each states: "No validated reportable finding in this review; source-only plus local Foundry tests; nothing submitted." Lista DAO recorded 231 local Foundry tests passing; tests that need a BSC mainnet fork were skipped, so the `BrokerLiquidator.sol:1008` conclusion comes from reading the code. DeFi Saver recorded 6 of 24 baseline tests passing; the other 18 failed in `setUp` because they need an Ethereum mainnet fork.
 
 ## Services
 
