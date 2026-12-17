@@ -33,6 +33,7 @@ Public collection of defensive secure source-code reviews, including independent
 | [DeFi Saver v3 restored legacy contracts (deep review)](./defisaver-dec17/) | https://github.com/defisaver/defisaver-v3-contracts | `25b93726` | 2026-12-17 |
 | [Lido Lend core, markets, and IRM (deep review)](./lido-lend-dec17/) | https://github.com/lidofinance/lend-markets | `f756655d` (deployed; pins lend `422d589f`, lend-irm `566d31f7`) | 2026-12-17 |
 | [Lido core v4.1.0 DSM delta + CircuitBreaker (deep review)](./lido-dec17/) | https://github.com/lidofinance/core | `v4.1.0` `1440c830` (delta from `v4.0.1`); circuit-breaker `1.0.0` `6829a5a9` | 2026-12-17 |
+| [Lido vaults-wrapper v1.1.0 (deep review)](./lido-vaults-wrapper-dec17/) | https://github.com/lidofinance/vaults-wrapper | `v1.1.0` (`e7c68c71`) | 2026-12-17 |
 
 ## Notes
 
