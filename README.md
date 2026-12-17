@@ -31,6 +31,8 @@ Public collection of defensive secure source-code reviews, including independent
 | [c-ares PR #1408 (merged hardening fix)](./c-ares-pr-1408/) | https://github.com/c-ares/c-ares | merge `3a87f9aa` (PR #1408) | 2026-11-09 → merged 2026-11-29 |
 | [Lista DAO Moolah V3 fixed-term markets (deep review)](./lista-dao-dec17/) | https://github.com/lista-dao/moolah | `a43f8e62` (PR #268 merge) | 2026-12-17 |
 | [DeFi Saver v3 restored legacy contracts (deep review)](./defisaver-dec17/) | https://github.com/defisaver/defisaver-v3-contracts | `25b93726` | 2026-12-17 |
+| [Lido Lend core, markets, and IRM (deep review)](./lido-lend-dec17/) | https://github.com/lidofinance/lend-markets | `f756655d` (deployed; pins lend `422d589f`, lend-irm `566d31f7`) | 2026-12-17 |
+| [Lido core v4.1.0 DSM delta + CircuitBreaker (deep review)](./lido-dec17/) | https://github.com/lidofinance/core | `v4.1.0` `1440c830` (delta from `v4.0.1`); circuit-breaker `1.0.0` `6829a5a9` | 2026-12-17 |
 
 ## Notes
 
