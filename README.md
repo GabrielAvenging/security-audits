@@ -34,6 +34,8 @@ Public collection of defensive secure source-code reviews, including independent
 | [Lido Lend core, markets, and IRM (deep review)](./lido-lend-dec17/) | https://github.com/lidofinance/lend-markets | `f756655d` (deployed; pins lend `422d589f`, lend-irm `566d31f7`) | 2026-12-17 |
 | [Lido core v4.1.0 DSM delta + CircuitBreaker (deep review)](./lido-dec17/) | https://github.com/lidofinance/core | `v4.1.0` `1440c830` (delta from `v4.0.1`); circuit-breaker `1.0.0` `6829a5a9` | 2026-12-17 |
 | [Lido vaults-wrapper v1.1.0 (deep review)](./lido-vaults-wrapper-dec17/) | https://github.com/lidofinance/vaults-wrapper | `v1.1.0` (`e7c68c71`) | 2026-12-17 |
+| [Monero (deep review)](./monero-dec18/) | https://github.com/monero-project/monero | `ac5ef17c0a7e0a857e8ee3a575487d5108469190` (`master`) | 2026-12-18 |
+| [Mozilla NSS (deep review)](./mozilla-nss-dec18/) | https://github.com/nss-dev/nss | `e07e05525d0a3c314195dbf31e525e0f44955670` (`master`) | 2026-12-18 |
 
 ## Notes
 
@@ -73,5 +75,3 @@ Typical inventory:
 - **Harness helpers:** selected [OSS-Fuzz](https://github.com/google/oss-fuzz) infra scripts for building local libFuzzer targets.
 
 A machine-specific install list, versions, and skip reasons live with the scanner used for these reviews and are not part of this repository.
-| [Monero (deep review)](./monero-dec18/) | https://github.com/monero-project/monero | `ac5ef17c0a7e0a857e8ee3a575487d5108469190` (`master`) | 2026-12-18 |
-| [Mozilla NSS (deep review)](./mozilla-nss-dec18/) | https://github.com/nss-dev/nss | `e07e05525d0a3c314195dbf31e525e0f44955670` (`master`) | 2026-12-18 |
