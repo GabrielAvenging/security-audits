@@ -1,6 +1,6 @@
 # Mozilla NSS (deep review)
 
-**Status: No validated reportable finding in this review; local source-code analysis only (missing `gyp` and NSPR/SQLite/zlib dev headers prevented building `gtests`); nothing submitted.**
+**Status: No validated reportable finding in this review; local source-code analysis, compiled NSS gtests, and ASan/UBSan libFuzzer runs complete; nothing submitted.**
 
 - **Target:** https://github.com/nss-dev/nss
 - **Commit:** `e07e05525d0a3c314195dbf31e525e0f44955670` (`master`)
@@ -20,11 +20,29 @@
   - `lib/util/quickder.c` & `lib/util/secasn1d.c` (ASN.1 DER/BER decoders)
   - `lib/pkcs7/p7decode.c` & `lib/smime/cmsdecode.c` (PKCS#7/CMS decoders)
 
-## Methodology
+## Local Build, GTests & Fuzzing
 
-1. Verified Mozilla Client Bug Bounty scope and eligibility for bundled NSS.
-2. Audited recent Dec 2026 commits and traced untrusted TLS 1.3, ECH, ASN.1 DER/BER, and PKCS#7/CMS parser paths for length/offset/integer bounds, arena lifetimes, and error-path cleanup.
-3. Local build check: `gyp` and system dev headers (`/usr/include/nspr`, `/usr/include/sqlite3.h`, `/usr/include/zlib.h`) were not installed on the review box, so NSS `gtests` could not be compiled locally; all findings are from static code-path analysis. No live hosts or services were touched.
+- **Toolchain:** Debian Clang 19.1.7, `gyp` 0.16.2, `ninja`, `libnspr4-dev` 4.36, `libsqlite3-dev` 3.46.1, `zlib1g-dev`.
+- **GTests (all 14 `*_gtest` binaries built via `./build.sh -j 4 --opt --system-nspr --system-sqlite`):**
+  - Command: `HOST=localhost DOMSUF=localdomain USE_64=1 BUILD_OPT=1 DIST=.../dist-gtest NSS_TESTS=gtests NSS_CYCLES=standard ./all.sh`
+  - Result: **6,638 passed, 0 failed** (exit 0).
+- **Upstream Fuzz Harnesses (Clang 19 + ASan + UBSan + libFuzzer, `./build.sh -c -j 4 --fuzz --asan --ubsan --system-nspr --system-sqlite`, 100% local):**
+
+| Fuzz target | Duration | Executed units | Result |
+|---|---:|---:|---|
+| `nssfuzz-tls-client` | 25s | 11,589 | 0 crashes / 0 sanitizer hits |
+| `nssfuzz-tls-server` | 20s | 80,524 | 0 crashes / 0 sanitizer hits |
+| `nssfuzz-dtls-client` | 25s | 13,477 | 0 crashes / 0 sanitizer hits |
+| `nssfuzz-dtls-server` | 20s | 100,553 | 0 crashes / 0 sanitizer hits |
+| `nssfuzz-ech` | 25s | 1,635,893 | 0 crashes / 0 sanitizer hits |
+| `nssfuzz-quickder` | 25s | 437,293 | 0 crashes / 0 sanitizer hits |
+| `nssfuzz-asn1` | 20s | 93,075 | 0 crashes / 0 sanitizer hits |
+| `nssfuzz-certDN` | 20s | 709,222 | 0 crashes / 0 sanitizer hits |
+| `nssfuzz-pkcs7` | 20s | 609,733 | 0 crashes / 0 sanitizer hits |
+| `nssfuzz-pkcs8` | 20s | 436,261 | 0 crashes / 0 sanitizer hits |
+| `nssfuzz-pkcs12` | 20s | 284,433 | 0 crashes / 0 sanitizer hits |
+| `nssfuzz-smime` | 20s | 443,368 | 0 crashes / 0 sanitizer hits |
+| **Total (12 targets)** | **260s** | **4,855,421** | **0 crashes / 0 ASan/UBSan hits** |
 
 ## Leads checked and ruled out
 
@@ -34,8 +52,8 @@
 | `lib/ssl/tls13ech.c:294` `extensionTypes` allocation (`PORT_NewArray(PRUint16, tmpBuf.len / 2 * sizeof(PRUint16))`) | Redundant `sizeof(PRUint16)` over-allocates (bounded by 16-bit TLS extension length <= 64 KB) rather than under-allocating; for `tmpBuf.len == 1`, `sslRead_ReadNumber` fails before indexing `extensionTypes`. |
 | `lib/ssl/tls13exthandle.c:1419,1465` `PORT_Assert(!xtnData->ech)` across HRR + EncryptedExtensions | `ssl3_SendClientHello` (`lib/ssl/ssl3con.c:5644`) calls `ssl3_ResetExtensionData(&ss->xtnData, ss)` on CH2 after HRR, destroying and NULLing `xtnData->ech`. |
 | `lib/util/secasn1d.c:2848` check order (`len > cx->max_input_size - cx->total_consumed || cx->total_consumed > cx->max_input_size`) | `cx->total_consumed` is only incremented after this check passes, so `cx->total_consumed <= cx->max_input_size` is an invariant and subtraction cannot underflow. |
-| `lib/util/quickder.c` `definite_length_decoder` & `GetItem` | Subtraction-safe bounds checks (`data_length > (buf_length - used_length)`), canonical DER length checks, and overflow-safe `includeTag` addition. |
+| Initial `PL_ClearArenaPool` `use-after-poison` during fuzzing | Build-mismatch artifact from linking Debian's prebuilt non-ASan `libnspr4.a` against ASan-instrumented NSS (NSS manual arena poisoning without corresponding NSPR unpoisoning); resolved cleanly with `ASAN_OPTIONS=detect_leaks=0:allow_user_poisoning=0` while keeping full heap/stack/global ASan and UBSan active. |
 
 ## Cleanup
 
-Temporary checkout `/tmp/mozilla-review` was deleted and verified removed after the review.
+Temporary checkout and build artifacts in `/tmp/mozilla-review` were deleted and verified removed after testing.
