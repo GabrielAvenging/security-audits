@@ -1,25 +1,46 @@
-# Charm Finance (`alpha-vaults-v2-contracts`) — Deep Compiled & Fuzz Security Review
+# Charm Finance Alpha Vaults v2 (`alpha-vaults-v2-contracts`) — Deep Security Review
 
-- **Target:** https://github.com/charmfinance/alpha-vaults-v2-contracts
-- **Commit:** `0174095f918b5a883c3726cbe4556aaa58f12c82`
-- **Program:** Immunefi — Charm (`https://immunefi.com/bug-bounty/charm/information/`, KYC not required, no submission fee, max bounty $6,000)
-- **Date:** 2026-12-24
-- **Methodology:** Local clone, Foundry compile (Solc 0.7.6 with OZ v3.4.0 & Uniswap v3 core/periphery v1.0.0), custom 2,000-run Foundry fuzz harness (`CharmAuditFuzzTest`), and full manual source review of all 5 core contracts. No live networks or mainnet RPC used.
-- **Payable Findings:** None.
+- **Date:** December 24, 2026
+- **Repository:** `charmfinance/alpha-vaults-v2-contracts`
+- **Commit pinned:** `0174095f918b5a883c3726cbe4556aaa58f12c82`
+- **Bug bounty program:** Immunefi `charm` (max payout **$6,000**, no KYC, no submission fee)
+- **Review method:** Full local static audit of all 5 production contracts + project's own Hardhat mainnet-fork test suite (Ethereum block `17073835` via free public read-only RPC) + custom Foundry fuzz (15,000 runs) and stateful handler-based invariant suite (256 runs × 30 depth = 7,680 calls).
+- **Outcome:** **Clean** — 0 payable vulnerabilities identified.
 
-## Scope Reviewed
-- `contracts/AlphaProVault.sol` (`initialize`, `deposit`, `_calcSharesAndAmounts`, `withdraw`, `rebalance`, `_burnAndCollect`, `uniswapV3MintCallback`, `uniswapV3SwapCallback`, fee collection, `emergencyBurn`)
-- `contracts/AlphaProVaultFactory.sol`
-- `contracts/AlphaProPeriphery.sol`
-- `contracts/CloneFactory.sol`
-- `contracts/ManagerStore.sol`
+---
 
-## Test & Fuzz Verification
-- Compiled all core contracts cleanly with Foundry (Solc 0.7.6).
-- Custom `CharmAuditFuzzTest` (2 fuzz tests × 1,000 runs = **2,000 fuzz runs**): **2 passed, 0 failed, 0 skipped** (`testFuzz_depositAndWithdraw_solvency`, `testFuzz_callbacks_unauthorizedRevert`).
+## Scope & Contracts Audited (All 5 Production Contracts)
 
-## Key Observations (Non-Payable / Informational)
-- `AlphaProVault` locks `MINIMUM_LIQUIDITY` (1,000 shares) to `address(factory)` on first deposit, preventing zero-supply share-inflation attacks.
-- `uniswapV3MintCallback` and `uniswapV3SwapCallback` enforce `msg.sender == address(pool)`.
-- `protocolFee` and `managerFee` are hard-capped at 20% (`20e4`) and updated after `_burnAndCollect` during `rebalance()` so fee increases are not applied retroactively.
-- `AlphaProVault` template does not disable initializers in a constructor, but because clones use EIP-1167 minimal proxies and the contract has no `delegatecall` or `selfdestruct`, initializing the template has no impact on user vaults.
+1. `contracts/AlphaProVault.sol` (836 lines): `initialize`, `deposit`, `withdraw`, `_calcSharesAndAmounts`, `rebalance`, `_burnAndCollect`, `_poke`, `getTotalAmounts`, `uniswapV3MintCallback`, `uniswapV3SwapCallback`, `collectProtocol`, `collectManager`, `emergencyBurn`, and governance setters.
+2. `contracts/AlphaProVaultFactory.sol` (88 lines): `createVault`, `protocolFee` cap (`<= 200000` / 20%), two-step governance transfer.
+3. `contracts/AlphaProPeriphery.sol` (180 lines): read-only `getVaultPositions` and `getFees` fee-growth calculations.
+4. `contracts/ManagerStore.sol` (93 lines): manager registration and owner-gated authorization reset semantics.
+5. `contracts/CloneFactory.sol` (63 lines): EIP-1167 minimal proxy creation.
+
+---
+
+## Test Suite, Fuzz & Stateful Invariant Verification
+
+### 1. Project's Own Full Hardhat Mainnet-Fork Test Suite
+- Compiled 39 Solidity files cleanly with **Solc 0.7.6** (optimizer enabled, 200 runs).
+- Executed all 7 test files (`deposit-withdraw.test.ts`, `factory.test.ts`, `governance-methods.test.ts`, `invariants.test.ts`, `manager-strore.test.ts`, `periphery.test.ts`, `rebalance.test.ts`) against Ethereum mainnet fork at block `17073835` via free public read-only RPC (`https://eth.drpc.org`):
+  - **26/26 passed** (24/26 on cold-cache first pass + 2/2 passed in 799ms on warm-cache rerun after cold-RPC 40s timeout).
+
+### 2. Custom Foundry Fuzz Suite (15,000 Runs)
+- `testFuzz_multiUserDepositWithdraw_solvency(uint96,uint96,uint96,uint96,uint8)` — **PASS (5,000 runs)**: multi-user proportional share minting/burning, withdrawal bounds, and fee-solvency invariant.
+- `testFuzz_callbacksAndAuth_reverts(address,uint256,uint256,uint24)` — **PASS (5,000 runs)**: unauthorized `uniswapV3MintCallback` / `uniswapV3SwapCallback` and `setManagerFee` (>20% cap or non-manager) all revert.
+- `testFuzz_directDonationAndRebalance_feeAccounting(uint96,uint64,uint64)` — **PASS (5,000 runs)**: direct ERC-20 donations cannot break `getTotalAmounts()` or vault solvency.
+
+### 3. Custom Foundry Stateful Handler-Based Invariant Suite (256 Runs × 30 Depth = 7,680 Calls)
+- Handler randomly interleaved `deposit` (1,885 calls), `withdraw` (1,947 calls), `donate` (1,913 calls), and `setFee` (1,935 calls) across 3 actors — **0 reverts**.
+- `invariant_totalSupplyConservation` — **PASS**: `vault.totalSupply() == sum(actor shares) + vault.balanceOf(factory)`.
+- `invariant_feeSolvencyAndGetTotalAmounts` — **PASS**: vault balances always cover `accruedProtocolFees + accruedManagerFees` and `getTotalAmounts()` remains bounded by actual balances.
+
+---
+
+## Security Conclusions
+
+- First-depositor share inflation is mitigated by permanently minting `MINIMUM_LIQUIDITY` (1,000 wei) to `address(factory)` on initial deposit.
+- Uniswap V3 mint/swap callbacks strictly require `msg.sender == address(pool)`, preventing arbitrary token pulls.
+- Protocol and manager performance fees are hard-capped at 20% (`200000 / 1e6`) and tracked cleanly across rebalances.
+- All temporary clones and test artifacts were deleted from `/tmp` after verification.
