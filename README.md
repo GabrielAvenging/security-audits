@@ -54,6 +54,7 @@ Public collection of defensive secure source-code reviews, including independent
 | [Blood programming language (static audit)](./blood/) | https://github.com/anomalyco/blood | `ded82f1279f119821a9ab42cd392cadfc0977c40` (ahead of `v0.0.22`) | 2026-12-24 |
 | [Instadapp Fluid (`fluid-contracts-public`, deep fuzz)](./fluid-contracts-dec24-r3/) | https://github.com/Instadapp/fluid-contracts-public | `404d73f91e6806f881f8dabeb30494f93f9e99b7` | 2026-12-24 |
 | [Charm Finance (`alpha-vaults-v2`, deep fuzz)](./charm-alpha-vaults-v2-dec24-r3/) | https://github.com/charmfinance/alpha-vaults-v2-contracts | `0174095f918b5a883c3726cbe4556aaa58f12c82` | 2026-12-24 |
+| [BENQI (`BENQI-Smart-Contracts`, deep fuzz)](./benqi-dec24-r3/) | https://github.com/Benqi-fi/BENQI-Smart-Contracts | `e0cfd244726719dfe027c9740878d64d1cad98f2` | 2026-12-24 |
 
 ## Notes
 
