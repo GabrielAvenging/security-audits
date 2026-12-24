@@ -46,6 +46,11 @@ Public collection of defensive secure source-code reviews, including independent
 | [Balancer v3 (Vault & CLR Hooks)](./balancer-v3-dec24/) | https://github.com/balancer/balancer-v3-monorepo | `2b9ce4b1` | 2026-12-24 |
 | [Gnosis Chain OmniBridge](./gnosis-omnibridge-dec24/) | https://github.com/gnosischain/omnibridge | `009202cf` | 2026-12-24 |
 | [Succinct SP1 (Verifier & zkVM Lib)](./succinct-sp1-dec24/) | https://github.com/succinctlabs/sp1 | `7534b7c8` | 2026-12-24 |
+| [OlympusDAO (`olympus-v3`, deep fuzz)](./olympus-v3-dec24-deep/) | https://github.com/OlympusDAO/olympus-v3 | `3ff314d49fceba2d21add50073c0b20d7796e65c` | 2026-12-24 |
+| [Extra Finance (`xlend-contracts`, deep fuzz)](./extrafi-xlend-dec24-deep/) | https://github.com/ExtraFi/xlend-contracts | `9c0c5aaac7c87f733884e3316a394e209b23241f` | 2026-12-24 |
+| [Hashflow (`x-protocol`, deep fuzz)](./hashflow-x-protocol-dec24-deep/) | https://github.com/hashflownetwork/x-protocol | `e41cfaadac7d9bacfa368be904a93bd98b5a2df6` | 2026-12-24 |
+| [Mt Pelerin Bridge v2 (bounded review)](./mtpelerin-bridge-v2-dec24-deep/) | https://github.com/MtPelerin/bridge-v2 | `1126cfca433dcd92882795e8c44d0995776e03f4` | 2026-12-24 |
+| [Yearn Finance (`tokenized-strategy` v3.1.0, deep fuzz & invariant)](./yearn-tokenized-strategy-dec24-deep/) | https://github.com/yearn/tokenized-strategy | `9b7a1811d8e63e28fc59f54aa0c1f98e6b2e307a` | 2026-12-24 |
 
 ## Notes
 
