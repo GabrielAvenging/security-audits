@@ -98,3 +98,4 @@ Typical inventory:
 - **Harness helpers:** selected [OSS-Fuzz](https://github.com/google/oss-fuzz) infra scripts for building local libFuzzer targets.
 
 A machine-specific install list, versions, and skip reasons live with the scanner used for these reviews and are not part of this repository.
+| [Alchemix v3 (`alchemix-finance/v3`)](./alchemix-v3-dec24-r3/README.md) | `f9532e07a70a` | Immunefi `alchemix-1` | 2026-12-24 | Clean (0 payable; own suite 1,446/1,522 passed, 74 failed, 2 skipped — classified; 170,000 core fuzz runs; stateful invariants 64x128) |
