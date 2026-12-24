@@ -52,6 +52,7 @@ Public collection of defensive secure source-code reviews, including independent
 | [Mt Pelerin Bridge v2 (bounded review)](./mtpelerin-bridge-v2-dec24-deep/) | https://github.com/MtPelerin/bridge-v2 | `1126cfca433dcd92882795e8c44d0995776e03f4` | 2026-12-24 |
 | [Yearn Finance (`tokenized-strategy` v3.1.0, deep fuzz & invariant)](./yearn-tokenized-strategy-dec24-deep/) | https://github.com/yearn/tokenized-strategy | `9b7a1811d8e63e28fc59f54aa0c1f98e6b2e307a` | 2026-12-24 |
 | [Blood programming language (static audit)](./blood/) | https://github.com/anomalyco/blood | `ded82f1279f119821a9ab42cd392cadfc0977c40` (ahead of `v0.0.22`) | 2026-12-24 |
+| [Instadapp Fluid (`fluid-contracts-public`, deep fuzz)](./fluid-contracts-dec24-r3/) | https://github.com/Instadapp/fluid-contracts-public | `404d73f91e6806f881f8dabeb30494f93f9e99b7` | 2026-12-24 |
 
 ## Notes
 
