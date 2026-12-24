@@ -51,6 +51,7 @@ Public collection of defensive secure source-code reviews, including independent
 | [Hashflow (`x-protocol`, deep fuzz)](./hashflow-x-protocol-dec24-deep/) | https://github.com/hashflownetwork/x-protocol | `e41cfaadac7d9bacfa368be904a93bd98b5a2df6` | 2026-12-24 |
 | [Mt Pelerin Bridge v2 (bounded review)](./mtpelerin-bridge-v2-dec24-deep/) | https://github.com/MtPelerin/bridge-v2 | `1126cfca433dcd92882795e8c44d0995776e03f4` | 2026-12-24 |
 | [Yearn Finance (`tokenized-strategy` v3.1.0, deep fuzz & invariant)](./yearn-tokenized-strategy-dec24-deep/) | https://github.com/yearn/tokenized-strategy | `9b7a1811d8e63e28fc59f54aa0c1f98e6b2e307a` | 2026-12-24 |
+| [Blood programming language (static audit)](./blood/) | https://github.com/anomalyco/blood | `ded82f1279f119821a9ab42cd392cadfc0977c40` (ahead of `v0.0.22`) | 2026-12-24 |
 
 ## Notes
 
