@@ -36,6 +36,16 @@ Public collection of defensive secure source-code reviews, including independent
 | [Lido vaults-wrapper v1.1.0 (deep review)](./lido-vaults-wrapper-dec17/) | https://github.com/lidofinance/vaults-wrapper | `v1.1.0` (`e7c68c71`) | 2026-12-17 |
 | [Monero (deep review)](./monero-dec18/) | https://github.com/monero-project/monero | `ac5ef17c0a7e0a857e8ee3a575487d5108469190` (`master`) | 2026-12-18 |
 | [Mozilla NSS (deep review)](./mozilla-nss-dec18/) | https://github.com/nss-dev/nss | `e07e05525d0a3c314195dbf31e525e0f44955670` (`master`) | 2026-12-18 |
+| [Lido Community Staking Module (mainnet/vote-207)](./lido-csm-dec24/) | https://github.com/lidofinance/community-staking-module | `mainnet/vote-207` (`db1bb6d4`) | 2026-12-24 |
+| [Lido Dual Governance (v1.1.0)](./lido-dual-governance-dec24/) | https://github.com/lidofinance/dual-governance | `v1.1.0` (`ba9dfc92`) | 2026-12-24 |
+| [Lido Easy Track (v4.0.0)](./lido-easy-track-dec24/) | https://github.com/lidofinance/easy-track | `v4.0.0` (`55108942`) | 2026-12-24 |
+| [Lido Stonks (v2.0.0)](./lido-stonks-dec24/) | https://github.com/lidofinance/stonks | `v2.0.0` (`a7812a48`) | 2026-12-24 |
+| [Lido Vesting Escrow](./lido-vesting-escrow-dec24/) | https://github.com/lidofinance/lido-vesting-escrow | `2d53525f` | 2026-12-24 |
+| [Lido Governance Crosschain Bridges](./lido-governance-crosschain-bridges-dec24/) | https://github.com/lidofinance/governance-crosschain-bridges | `ad77e31d` | 2026-12-24 |
+| [Balancer ReCLAMM](./balancer-reclamm-dec24/) | https://github.com/balancer/reclamm | `6a13f2c9` | 2026-12-24 |
+| [Balancer v3 (Vault & CLR Hooks)](./balancer-v3-dec24/) | https://github.com/balancer/balancer-v3-monorepo | `2b9ce4b1` | 2026-12-24 |
+| [Gnosis Chain OmniBridge](./gnosis-omnibridge-dec24/) | https://github.com/gnosischain/omnibridge | `009202cf` | 2026-12-24 |
+| [Succinct SP1 (Verifier & zkVM Lib)](./succinct-sp1-dec24/) | https://github.com/succinctlabs/sp1 | `7534b7c8` | 2026-12-24 |
 
 ## Notes
 
