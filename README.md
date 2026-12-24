@@ -56,7 +56,7 @@ Public collection of defensive secure source-code reviews, including independent
 | [Charm Finance Alpha Vaults v2](./charm-alpha-vaults-v2-dec24-r3/README.md) | `0174095f918b` | Immunefi `charm` ($6,000 max) | 2026-12-24 | Clean (0 payable; 26/26 Hardhat fork tests, 15,000 fuzz runs, 7,680 stateful invariant calls) |
 | [BENQI (`sAVAX`)](./benqi-dec24-r3/README.md) | `e0cfd2447267` | Immunefi `benqi` ($500,000 max) | 2026-12-24 | Clean (0 payable; contracts-only repo / no upstream tests; 15,000 fuzz runs, 7,680 stateful invariant calls, 1/1 live Avalanche C-Chain fork test) |
 | [OlympusDAO Bond Protocol (`bond-contracts`)](./bond-contracts-dec24-r3/README.md) | `eebeef2ef610` | Immunefi `olympus` ($3,333,333 max) | 2026-12-24 | Clean (0 payable; 38 contracts compiled, 3/3 custom fuzz passed @ 1,000 runs) |
-| [Threshold Network (`solidity-contracts`, deep fuzz)](./threshold-solidity-contracts-dec24-r3/) | https://github.com/threshold-network/solidity-contracts | `25e3b7538a39607dd8dd558ee2c016c31dbc4ac6` | 2026-12-24 |
+| [Threshold Network (`solidity-contracts`)](./threshold-solidity-contracts-dec24-r3/README.md) | `25e3b7538a39` | Immunefi `thresholdnetwork` ($100,000 max) | 2026-12-24 | Clean (0 payable; 380/380 Hardhat tests, 15,000 fuzz runs, 7,680 stateful invariant calls) |
 
 ## Notes
 
