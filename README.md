@@ -54,7 +54,7 @@ Public collection of defensive secure source-code reviews, including independent
 | [Blood programming language (static audit)](./blood/) | https://github.com/anomalyco/blood | `ded82f1279f119821a9ab42cd392cadfc0977c40` (ahead of `v0.0.22`) | 2026-12-24 |
 | [Instadapp Fluid (`fluid-contracts-public`, deep fuzz)](./fluid-contracts-dec24-r3/) | https://github.com/Instadapp/fluid-contracts-public | `404d73f91e6806f881f8dabeb30494f93f9e99b7` | 2026-12-24 |
 | [Charm Finance Alpha Vaults v2](./charm-alpha-vaults-v2-dec24-r3/README.md) | `0174095f918b` | Immunefi `charm` ($6,000 max) | 2026-12-24 | Clean (0 payable; 26/26 Hardhat fork tests, 15,000 fuzz runs, 7,680 stateful invariant calls) |
-| [BENQI (`BENQI-Smart-Contracts`, deep fuzz)](./benqi-dec24-r3/) | https://github.com/Benqi-fi/BENQI-Smart-Contracts | `e0cfd244726719dfe027c9740878d64d1cad98f2` | 2026-12-24 |
+| [BENQI (`sAVAX`)](./benqi-dec24-r3/README.md) | `e0cfd2447267` | Immunefi `benqi` ($500,000 max) | 2026-12-24 | Clean (0 payable; contracts-only repo / no upstream tests; 15,000 fuzz runs, 7,680 stateful invariant calls, 1/1 live Avalanche C-Chain fork test) |
 | [OlympusDAO Bond Protocol (`bond-contracts`)](./bond-contracts-dec24-r3/README.md) | `eebeef2ef610` | Immunefi `olympus` ($3,333,333 max) | 2026-12-24 | Clean (0 payable; 38 contracts compiled, 3/3 custom fuzz passed @ 1,000 runs) |
 | [Threshold Network (`solidity-contracts`, deep fuzz)](./threshold-solidity-contracts-dec24-r3/) | https://github.com/threshold-network/solidity-contracts | `25e3b7538a39607dd8dd558ee2c016c31dbc4ac6` | 2026-12-24 |
 
