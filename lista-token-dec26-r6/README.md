@@ -2,7 +2,7 @@
 
 - **Date:** December 26, 2026
 - **Repository:** `lista-dao/lista-token`
-- **Commit pinned:** `` (`undefined`)
+- **Commit pinned:** `df9068e81aa1a54fea7cea39446a13318fbcd605` (`Merge pull request #127 from lista-dao/codex/buyback-swap-validation`)
 - **Bug bounty program:** Immunefi `listadao` (Lista DAO, up to $1,000,000, no KYC)
 - **Review method:** Complete static read of `contracts/oft/v2/ListaOFTv2.sol` (202 lines), `contracts/oft/v2/ListaOFTAdapterV2.sol` (204 lines), and `contracts/oft/v2/TransferLimiterV2.sol` (189 lines) + full upstream Foundry & mainnet fork suite + 7,680-call custom stateful invariant suite + 2,000-run fuzz suite.
 - **Outcome:** **Clean** — 0 payable vulnerabilities identified.
